@@ -2,6 +2,7 @@ package Account;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.Serializable;
 
 /**
  * Clase abstracta que representa una cuenta bancaria genérica.
@@ -11,7 +12,7 @@ import java.util.Scanner;
  *
  * @author Scrum5
  */
-public abstract class BankAccount implements Accounting {
+public abstract class BankAccount implements Accounting, Serializable {
 
     /**
      * Código de entidad bancaria (4 dígitos).
