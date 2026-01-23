@@ -1,12 +1,14 @@
 package Person;
 
+import java.io.Serializable;
+
 /**
  * Clase abstracta que representa a una persona en el sistema bancario.
  * Define los atributos y comportamientos básicos comunes a todos los tipos de personas.
  *
  * @author Scrum5
  */
-public abstract class Person {
+public abstract class Person implements Serializable {
     /**
      * Nombre completo de la persona.
      */
@@ -34,14 +36,11 @@ public abstract class Person {
      * @param password Contraseña de la persona.
      * @param birthDate Fecha de nacimiento de la persona.
      */
-    public Person(String name, String password, String birthDate) {}
-
-    /**
-     * Método abstracto para registrar una nueva persona en el sistema.
-     *
-     * @return La persona registrada.
-     */
-    abstract Person register();
+    public Person(String name, String password, String birthDate) {
+        this.name = name;
+        this.password = password;
+        this.birthDate = birthDate;
+    }
 
     /**
      * Método abstracto para validar una contraseña.

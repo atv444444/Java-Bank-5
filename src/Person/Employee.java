@@ -4,6 +4,7 @@ import Account.BankAccount;
 
 import java.time.Year;
 import java.util.Scanner;
+import java.io.Serializable;
 
 /**
  * Clase que representa a un empleado del sistema bancario.
@@ -13,22 +14,17 @@ import java.util.Scanner;
  *
  * @author Scrum5
  */
-public class Employee extends Person {
+public class Employee extends Person implements Serializable {
     /**
      * Contador estático para generar IDs únicos para cada nuevo empleado.
-     * Comienza en 10000 para diferenciar de los IDs de usuarios normales.
+     * Comienza en 0 para diferenciar de los IDs de usuarios normales.
      */
-    private static int idCounter = 10000;
+    public static int id = 0;
 
     /**
      * ID único del empleado, de tipo final para garantizar inmutabilidad.
      */
     final int employeeId;
-
-    /**
-     * Identificador único del empleado en formato de cadena.
-     */
-    String id = "";
 
     /**
      * Constructor de la clase Employee.
@@ -42,7 +38,6 @@ public class Employee extends Person {
     public Employee(String id, String name, String password, String birthDate, int employeeId) {
         super(name, password, birthDate);
         this.employeeId = employeeId;
-        this.id = id;
     }
 
     /**
@@ -54,7 +49,6 @@ public class Employee extends Person {
      *
      * @return Nueva instancia de User con los datos ingresados
      */
-    @Override
     public User register() {
         Scanner sc = new Scanner(System.in);
         String name, birthdate, password;
@@ -91,8 +85,8 @@ public class Employee extends Person {
         }
 
         // Generar un nuevo ID único para el empleado
-        String newId = "E" + idCounter;
-        idCounter++; // Incrementar el contador para el próximo empleado
+        id += 1;
+        String newId = createId(id);
 
         // Crear el nuevo usuario (empleado)
         User newUser = new User(name, password, birthdate, newId);
@@ -143,21 +137,21 @@ public class Employee extends Person {
         int year = Year.now().getValue(); // Año actual
 
         // Verificar que el día esté entre 1 y 31
-        if (element1 > 32 || element1 < 0) {
+        if (element1 > 32 || element1 < 0) {//check if the day is between 1 and 31
             return false;
         }
 
         // Verificar meses con 30 días
-        if (element2 == 4 || element2 == 6 || element2 == 9 || element2 == 11) {
+        if (element2 == 4 || element2 == 6 || element2 == 9 || element2 == 11) {//check if it is a 30-day month
             if (element1 > 30) {
                 return false;
             }
         }
 
         // Verificar febrero (considerando años bisiestos)
-        if (element2 == 2) {
+        if (element2 == 2) {//check if february
             if (element3 % 4 == 0) { // Año bisiesto
-                if (element1 > 29) {
+                if (element1 > 29) {//leap year
                     return false;
                 }
             } else { // Año no bisiesto
@@ -180,8 +174,12 @@ public class Employee extends Person {
      *
      * @return ID del empleado
      */
-    public String getId() {
-        return this.id;
+    public String createId(int id){
+        String newId ="";
+        for (int i= String.valueOf(id).length(); i < 8; i++){
+            newId = "0" + newId;
+        }
+        return newId;
     }
 
     /**
