@@ -71,7 +71,13 @@ public class AccessScreen {
     // --- NIVEL 1: PERMISOS DE CLIENTE (USER) ---
     public void accountMenu(User currentUser){
         System.out.println("\n[CLIENT MENU] Hello " + currentUser.name);
-        System.out.println("1. View Balance / 2. Transfer / 3. Log Out");
+        System.out.println("Select Account: ");
+        System.out.println("1. View Balance");
+        System.out.println("2. Transfer");
+        System.out.println("3. Deposit ");
+        System.out.println("4. Withdraw");
+        System.out.println("5. Recharge SIM");
+        System.out.println("6. Log Out");
         // El cliente no tiene opción de registrar a nadie ni crear cuentas
     }
 
@@ -98,7 +104,7 @@ public class AccessScreen {
         // El gerente puede hacer lo que el empleado y más
         int choice = sc.nextInt();
         sc.nextLine();
-        if(choice == 1) {
+        if(choice == 1) { // choice = option
             User newUser = currentGer.register();
             people.add(newUser);
         }
